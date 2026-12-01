@@ -33,3 +33,22 @@ export interface CartContextType {
   totalPrice: number;
   isInCart: (productId: string) => boolean;
 }
+
+// ===== Checkout con Mercado Pago =====
+export type Delivery = 'retiro' | 'envio';
+
+export interface Buyer {
+  name: string;
+  phone: string;
+  delivery: Delivery;
+  address?: string;
+}
+
+/** Lo que se guarda en sessionStorage antes de ir a Mercado Pago, para mostrar el resultado. */
+export interface LastOrder {
+  orderId: string;
+  code: string;
+  items: { name: string; size?: string; price: number }[];
+  total: number;
+  buyer: Buyer;
+}

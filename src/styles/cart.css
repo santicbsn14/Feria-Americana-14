@@ -265,6 +265,34 @@
     border-color var(--dur-fast) var(--ease-out);
 }
 
+/* Secundario: WhatsApp convive con el pago por Mercado Pago */
+.cart__whatsapp {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 56px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+/* Aviso (prendas que se vendieron mientras armabas el pedido) */
+.cart__notice {
+  margin: 16px 20px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
 .cart__clear {
   align-self: center;
   min-height: 44px;
@@ -288,6 +316,10 @@
     border-color: var(--text-2);
   }
 
+  .cart__whatsapp:hover {
+    background: var(--surface);
+  }
+
   .cart__empty-btn:hover {
     background: var(--surface);
   }
@@ -309,6 +341,10 @@
 
   .cart__footer {
     padding: 24px 28px 16px;
+  }
+
+  .cart__notice {
+    margin: 20px 28px 0;
   }
 }
 

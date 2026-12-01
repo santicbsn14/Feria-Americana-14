@@ -1,0 +1,232 @@
+/* ===== Vista "Tus datos" dentro del panel del carrito ===== */
+.checkout {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Todo en un solo scroll: con el teclado abierto en mobile, el botón se alcanza scrolleando
+   (un footer fijo quedaría tapado por el teclado). */
+.checkout__body {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 20px calc(16px + env(safe-area-inset-bottom));
+}
+
+.checkout__back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-2);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.checkout__field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  border: none;
+}
+
+.checkout__label {
+  padding: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--text-2);
+}
+
+.checkout__input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1px solid var(--line-mid);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--text);
+  font-family: var(--font-ui);
+  /* 16px: iOS no hace zoom al enfocar */
+  font-size: 16px;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.checkout__input::placeholder {
+  color: var(--text-3);
+}
+
+.checkout__input:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+  border-color: var(--ink);
+}
+
+.checkout__input[aria-invalid='true'] {
+  border-color: var(--ink);
+  border-width: 2px;
+  padding: 0 13px;
+}
+
+.checkout__error {
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.checkout__error::before {
+  content: '!';
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Entrega: radio-cards */
+.checkout__delivery {
+  gap: 10px;
+}
+
+.checkout__delivery .checkout__label {
+  margin-bottom: 8px;
+}
+
+.checkout__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line-mid);
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.checkout__option:has(:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.checkout__option:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.checkout__radio {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ink);
+}
+
+.checkout__radio:focus-visible {
+  outline: none;
+}
+
+.checkout__option-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.checkout__option-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.checkout__option-detail {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.checkout__note {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.checkout__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+
+.checkout__api-error {
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.checkout__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 56px;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  font-weight: 600;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.checkout__submit:disabled {
+  cursor: progress;
+  background: var(--text-2);
+  border-color: var(--text-2);
+}
+
+@media (hover: hover) {
+  .checkout__back:hover {
+    color: var(--text);
+  }
+
+  .checkout__option:hover {
+    border-color: var(--ink);
+  }
+
+  .checkout__submit:not(:disabled):hover {
+    background: var(--text-2);
+    border-color: var(--text-2);
+  }
+}
+
+@media (min-width: 768px) {
+  .checkout__body {
+    padding: 12px 28px 16px;
+  }
+}

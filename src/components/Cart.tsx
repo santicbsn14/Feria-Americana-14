@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import { useWhatsAppOrder } from '../hooks/useWhatsAppOrder';
 import { imgCrop } from '../lib/sanityClient';
 import { BagIcon, CloseIcon, WhatsAppIcon } from './Icons';
+import CheckoutForm from './CheckoutForm';
 
 interface Props {
   isOpen: boolean;
@@ -14,7 +15,10 @@ interface Props {
 }
 
 const CONFIRM_MS = 3000;
-const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+type View = 'cart' | 'checkout';
 
 export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
   const { items, removeItem, clearCart, totalItems, totalPrice } = useCart();
@@ -25,7 +29,23 @@ export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
   const closeRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const confirmTimer = useRef(0);
+  const payRef = useRef<HTMLButtonElement>(null);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [view, setView] = useState<View>('cart');
+  const [notice, setNotice] = useState('');
+  const [prevOpen, setPrevOpen] = useState(isOpen);
+
+  // Cada vez que se abre, arranca en la vista del pedido y sin avisos viejos (ajuste durante el render).
+  if (isOpen !== prevOpen) {
+    setPrevOpen(isOpen);
+    if (isOpen) {
+      setView('cart');
+      setNotice('');
+    }
+  }
+
+  // Sin prendas no hay datos que pedir: se muestra el pedido vacío.
+  const currentView: View = items.length === 0 ? 'cart' : view;
 
   // Escape cierra; Tab queda dentro del panel
   const onKeyDown = useEffectEvent((e: KeyboardEvent) => {
@@ -89,6 +109,25 @@ export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
     closeRef.current?.focus();
   };
 
+  const goToCheckout = () => {
+    setNotice('');
+    setView('checkout');
+  };
+
+  const backToCart = () => {
+    setNotice('');
+    setView('cart');
+    requestAnimationFrame(() => payRef.current?.focus());
+  };
+
+  const handleSoldOut = (message: string, emptied: boolean) => {
+    setNotice(message);
+    if (emptied) {
+      setView('cart');
+      requestAnimationFrame(() => closeRef.current?.focus());
+    }
+  };
+
   // El Header scrollea al hash con scrollToSection (también llegando desde /producto/:id)
   const goToCatalog = () => {
     onClose();
@@ -112,9 +151,9 @@ export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
         <div className="cart__header">
           <div className="cart__heading">
             <h2 id="cart-title" className="cart__title">
-              Tu pedido
+              {currentView === 'checkout' ? 'Tus datos' : 'Tu pedido'}
             </h2>
-            {totalItems > 0 && (
+            {currentView === 'cart' && totalItems > 0 && (
               <span className="cart__count">
                 {totalItems} {totalItems === 1 ? 'prenda' : 'prendas'}
               </span>
@@ -125,7 +164,15 @@ export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
           </button>
         </div>
 
-        {items.length === 0 ? (
+        {notice && (
+          <p className="cart__notice" role="status">
+            {notice}
+          </p>
+        )}
+
+        {currentView === 'checkout' ? (
+          <CheckoutForm onBack={backToCart} onSoldOut={handleSoldOut} />
+        ) : items.length === 0 ? (
           <div className="cart__empty">
             <BagIcon className="cart__empty-icon" />
             <p className="cart__empty-title">Tu pedido está vacío</p>
@@ -174,7 +221,10 @@ export default function Cart({ isOpen, onClose, returnFocusRef }: Props) {
                 <span>Total</span>
                 <strong>${totalPrice.toLocaleString('es-AR')}</strong>
               </div>
-              <button type="button" className="cart__order" onClick={() => sendOrder(items, totalPrice)}>
+              <button ref={payRef} type="button" className="cart__order" onClick={goToCheckout}>
+                Pagar con Mercado Pago
+              </button>
+              <button type="button" className="cart__whatsapp" onClick={() => sendOrder(items, totalPrice)}>
                 <WhatsAppIcon />
                 Enviar pedido por WhatsApp
               </button>

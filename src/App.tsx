@@ -8,6 +8,7 @@ import ProductGrid from './components/ProductGrid'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProductDetail from './components/ProductDetail'
+import OrderResult from './components/OrderResult'
 import AdminPage from './components/admin/AdminPage'
 import './styles/global.css'
 import './styles/header.css'
@@ -16,6 +17,8 @@ import './styles/hero.css'
 import './styles/about.css'
 import './styles/catalog.css'
 import './styles/cart.css'
+import './styles/checkout.css'
+import './styles/orderResult.css'
 import './styles/contact.css'
 import './styles/footer.css'
 import './styles/productDetail.css'
@@ -47,6 +50,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/producto/:id" element={<ProductDetail />} />
+            <Route path="/pedido/resultado" element={<OrderResult />} />
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </main>
